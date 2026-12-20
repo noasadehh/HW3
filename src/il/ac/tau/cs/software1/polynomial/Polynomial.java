@@ -5,13 +5,14 @@ package il.ac.tau.cs.software1.polynomial;
  */
 public class Polynomial {
 
-	// TODO (Question 1): add the field(s) that represent the polynomial. Use arrays only.
+	private double[] coefficients; 
 
 	/*
 	 * Creates the zero polynomial: p(x) = 0 for every x.
 	 */
 	public Polynomial() {
-		// TODO (Question 1): implement
+		double[] array = new double[1];
+		this.coefficients = array;
 	}
 
 	/*
@@ -22,7 +23,11 @@ public class Polynomial {
 	 * @post: later changes to the given array do not change this polynomial
 	 */
 	public Polynomial(double[] coefficients) {
-		// TODO (Question 1): implement
+		double[] copy = new double[coefficients.length];
+		for (int i=0; i < coefficients.length ; i++){
+			copy[i] = coefficients[i];
+		}
+		this.coefficients = copy;
 	}
 
 	/*
@@ -30,9 +35,13 @@ public class Polynomial {
 	 * The degree of the zero polynomial is 0.
 	 */
 	public int getDegree() {
-		// TODO (Question 1): implement
+		for (int i=coefficients.length - 1; i > 0; i--){
+			if (coefficients[i] != 0) 
+				return i;
+		}
 		return 0;
 	}
+		
 
 	/*
 	 * Returns the coefficient of x^n in this polynomial
@@ -41,8 +50,11 @@ public class Polynomial {
 	 * @pre: n >= 0
 	 */
 	public double getCoefficient(int n) {
-		// TODO (Question 1): implement
+		if (n >= coefficients.length)
 		return 0.0;
+		else {
+			return coefficients[n];
+		}
 	}
 
 	/*
