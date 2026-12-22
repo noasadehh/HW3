@@ -82,8 +82,13 @@ public class Polynomial {
 	 * @post: this polynomial and the given polynomial are not changed
 	 */
 	public Polynomial adds(Polynomial polynomial) {
-		// TODO (Question 3): implement
-		return null;
+		int maxdeg = Math.max(this.getDegree(),polynomial.getDegree());
+		double[] newco = new double[maxdeg + 1];
+		for (int i=0 ; i < newco.length ; i++){
+			newco[i] = this.getCoefficient(i) + polynomial.getCoefficient(i);
+		}
+		Polynomial result = new Polynomial(newco);
+		return result;
 	}
 
 	/*
@@ -92,9 +97,14 @@ public class Polynomial {
 	 * @post: this polynomial is not changed
 	 */
 	public Polynomial multiply(double a) {
-		// TODO (Question 3): implement
-		return null;
+		double[] newco = new double[coefficients.length];
+		for (int i=0 ; i<coefficients.length; i++){
+			newco[i] = a*coefficients[i];
+		}
+		Polynomial newpoly = new Polynomial(newco);
+		return newpoly;
 	}
+
 
 	/*
 	 * Returns the value of this polynomial for the given x.
