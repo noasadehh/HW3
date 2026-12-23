@@ -7,6 +7,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.Comparator;
+import java.util.HashMap;
 
 public class CollectionsExercise {
 
@@ -15,8 +16,34 @@ public class CollectionsExercise {
 	 * @post: the given list and the maps in it are not changed
 	 */
 	public static Map<Character, Integer> processDicts(List<Map<Character, Set<String>>> mapsList) { // Question 14
-		// TODO: implement
-		return null;
+		Map<Character, Map<String, Integer>> counts = new HashMap<>();
+		for (Map<Character, Set<String>> dict : mapsList) {
+			for(Character key: dict.keySet()){
+				if (counts.containsKey(key) == false){
+					counts.put(key, new HashMap<>());
+				}
+				for(String string : dict.get(key)){
+					Map<String, Integer> row = counts.get(key);
+					if (row.containsKey(string))
+						row.put(string, row.get(string) + 1);
+					else 
+						row.put(string, 1);
+					}
+
+				}
+
+			}
+		Map<Character, Integer> result = new HashMap<>();
+		for (Character key : counts.keySet()) {
+			int max = 0;
+			for (Integer num : counts.get(key).values()) {
+				if (num > max) {
+					max = num;
+				}
+			}
+			result.put(key, max);
+		}
+		return result;
 	}
 
 	/*
